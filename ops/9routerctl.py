@@ -46,6 +46,7 @@ VIEWER_TESTS = [
     "unit/managed-image-contract.test.js",
     "unit/security-audit.test.js",
     "unit/dashboard-guard.test.js",
+    "unit/cursor-agent-h2-proxy.test.js",
     "unit/apikey-attribution.test.js",
     "unit/usage-api-key-attribution.test.js",
     "unit/cached-token-e2e.test.js",

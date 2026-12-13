@@ -9,6 +9,8 @@ COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 COPY tests/package.json tests/package-lock.json ./tests/
 RUN --mount=type=cache,target=/root/.npm cd tests && npm ci
+# Cursor's HTTP/2 proxy test generates a temporary TLS certificate.
+RUN apk add --no-cache openssl
 COPY --chown=node:node . ./
 USER node
 
