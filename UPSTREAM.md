@@ -4,21 +4,13 @@
 
 - Parent repository: [`decolua/9router`](https://github.com/decolua/9router)
 - Parent branch: `master`
-- Parent commit: `1855aa44` (pinned upstream `master`)
-- Parent release: `v0.5.119`
-- Verified: 2026-11-15
+- Parent commit: `17427458` (`master`, one UI fix after the tag)
+- Parent release: `v0.6.1` (`2fb8f56f`)
+- Integrated: 2026-12-13
 
-Upstream's CLI and changelog identify v0.5.119, but its root application manifest still says 0.5.116. The managed version endpoint therefore reports 0.5.116; the image revision identifies the exact integrated release.
+The merge preserves the Viewer Portal and settings isolation, managed deployment, usage attribution, and the trusted single-proxy login fix. CommandCode credential import remains local-only and always authenticated. The image retains digest-pinned Node 22.23.4, deterministic installs, ffmpeg, a bounded build heap, and the non-root runtime with lockfile-installed lazy runtime dependencies.
 
-The merge preserves the Viewer Portal, managed deployment, usage attribution/cost fixes, and the trusted single-proxy login-counter fix. Upstream's new CommandCode credential-import endpoint is added to the existing local-only and always-authenticated guards, matching the other host-secret import endpoints even when dashboard login is disabled. The Dockerfile keeps digest-pinned Node 22.23.4, deterministic installs, ffmpeg, bounded build heap, and the non-root runtime. Upstream's new lazy runtime packages and native bindings are copied from the existing lockfile-installed builder dependencies instead of running an unpinned second install. Find the integration commit with `git log --merges --oneline`.
-
-Validation covers the 26 Python operations tests, trusted-proxy/h2c tests, the focused managed/portal/usage suite, and a broad offline comparison against pristine upstream with identical dependencies. Real-provider directories are excluded and live-only tests are not validated. Known environmental failures include missing cloud/lowdb dependencies, ffmpeg absent from the minimal test image, and read-only snapshot writes. The managed update additionally gates promotion on native container tests, a production image build, and snapshot-backed candidate checks.
-
-Provider/model/OAuth changes are adopted from upstream without custom catalog changes. No custom logging or timeout changes are added. The Docker builder retains `NODE_OPTIONS=--max-old-space-size=1024` on the 4 GB host; the runner does not inherit this build-only limit.
-
-The refreshed lockfile retains Next 16.4.3 and source-map-js 1.2.2, updates undici to upstream's 7.30.2 requirement, and updates node-forge to 1.4.3 now that advisory fixes are available. The production dependency audit reports zero vulnerabilities.
-
-The usage merge combines upstream's trimmed key lookup and legacy token fallbacks with full API-key composite aggregation, fork cost breakdowns, and safe API-key IDs. Upstream's transactional duplicate-write protection, dropped by an earlier fork merge, is restored and its concurrency test passes. Fork usage changes also span `open-sse` usage tracking/pricing and dashboard components; review these alongside the portal integration files.
+Upstream's long-context and one-hour cache-write rates are calculated in the fork's existing usage breakdown without double-billing reasoning tokens. API-key limit and expiry columns are additive; existing keys remain unlimited unless configured. The managed deployment gate also checks pricing and API-key access alongside Portal, usage, and proxy regressions.
 
 ## Integration Budget
 

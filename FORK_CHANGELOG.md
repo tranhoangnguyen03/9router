@@ -2,6 +2,11 @@
 
 This file records additions maintained by this fork. Parent release history remains in `CHANGELOG.md` unchanged.
 
+## 2026-12-13
+
+- Integrated upstream v0.6.1 (`17427458`), preserving the Viewer Portal, managed deployment, and trusted-proxy login isolation.
+- Folded upstream long-context and one-hour cache-write rates into the fork's usage breakdown without double-counting reasoning tokens.
+
 ## 2026-11-15
 
 - Integrated upstream v0.5.119 (`1855aa44`), preserving the Viewer Portal, managed deployment, usage attribution/cost fixes, and trusted-proxy login isolation.
