@@ -38,6 +38,7 @@ jobs:
         run: touch out/.nojekyll
 
       - name: Deploy to 9router.github.io
+        if: github.repository == 'decolua/9router'
         uses: peaceiris/actions-gh-pages@v4
         with:
           deploy_key: ${{ secrets.GH_PAGES_DEPLOY_KEY }}
