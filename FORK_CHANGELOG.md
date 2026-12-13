@@ -4,6 +4,7 @@ This file records additions maintained by this fork. Parent release history rema
 
 ## 2026-12-13
 
+- Integrated upstream v0.6.2 (`467e8ed7`), keeping Cursor credential auto-import local and authenticated and preserving the Viewer Portal and managed deployment.
 - Integrated upstream v0.6.1 (`17427458`), preserving the Viewer Portal, managed deployment, and trusted-proxy login isolation.
 - Folded upstream long-context and one-hour cache-write rates into the fork's usage breakdown without double-counting reasoning tokens.
 

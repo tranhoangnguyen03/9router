@@ -4,8 +4,8 @@
 
 - Parent repository: [`decolua/9router`](https://github.com/decolua/9router)
 - Parent branch: `master`
-- Parent commit: `17427458` (`master`, one UI fix after the tag)
-- Parent release: `v0.6.1` (`2fb8f56f`)
+- Parent commit: `467e8ed7` (`master`)
+- Parent release: `v0.6.2`
 - Integrated: 2026-12-13
 
 The merge preserves the Viewer Portal and settings isolation, managed deployment, usage attribution, and the trusted single-proxy login fix. CommandCode credential import remains local-only and always authenticated. The image retains digest-pinned Node 22.23.4, deterministic installs, ffmpeg, a bounded build heap, and the non-root runtime with lockfile-installed lazy runtime dependencies.
